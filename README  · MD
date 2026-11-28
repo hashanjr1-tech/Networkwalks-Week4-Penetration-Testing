@@ -1,0 +1,52 @@
+# Networkwalks Week 4 — Penetration Testing Project
+ 
+**Target:** `https://medirozahospital.com` (simulated training environment)
+**Client:** Mediroza General Hospital (fictional, training only)
+**Engagement type:** Black-box penetration test
+**Duration:** 5 days
+ 
+> ⚠️ This repository documents a training exercise performed in an authorised lab environment provided by Networkwalks, for educational purposes only. The techniques described here must never be applied to any real system without explicit written permission from the system owner.
+ 
+## About this project
+ 
+This repo documents a 5-day black-box penetration test against a simulated hospital web application, completed as Week 4 of the Networkwalks training programme. The engagement covered:
+ 
+- **M1 — Initial Access:** Reconnaissance and exploitation of the Patient Portal to retrieve 3 confidential (simulated) patient PDF lab reports.
+- **M2 — Data Extraction:** Cracking weak password protection on all 3 retrieved PDFs.
+- **M3 — Further Exposure:** Investigating additional data exposure (staff salaries / shareholder details).
+- **M4 — Reporting:** A professional penetration testing report summarising findings, risk ratings, and remediation.
+## Repository structure
+ 
+```
+.
+├── README.md                  # This file
+├── .gitignore                 # Excludes raw/unredacted sensitive files
+├── report/
+│   └── REPORT.md              # Full penetration testing report
+└── evidence/
+    ├── README.md               # Index and description of each screenshot
+    └── (screenshots go here)   # Add redacted screenshots only
+```
+ 
+## Key findings (summary)
+ 
+| # | Finding | Severity |
+|---|---|---|
+| 1 | Information disclosure via `robots.txt` / `sitemap.xml` | Low |
+| 2 | Missing HTTP security headers | Medium |
+| 3 | Weak password policy enabling PDF encryption bypass | Critical |
+| 4 | Disclosure of patient health information (PHI) | Critical |
+ 
+Full details, evidence references, and remediation steps are in [`report/REPORT.md`](report/REPORT.md).
+ 
+## Responsible publishing
+ 
+Before pushing anything to a public repo:
+ 
+- [ ] Redact patient names, DOBs, and any identifying details from screenshots.
+- [ ] Do **not** include real passwords, session tokens, or cookies (even for a training lab, treat it as good practice).
+- [ ] Do **not** include staff salary or shareholder data in plaintext if/when M3 is completed — summarise the vulnerability class instead.
+- [ ] Keep raw/unredacted files out of version control (see `.gitignore`).
+## Disclaimer
+ 
+All testing was conducted against a simulated environment with written authorisation from Networkwalks for training purposes. No real organisation, patient, or individual is implicated by this project.
