@@ -1,0 +1,17 @@
+# Sensitive or local files
+.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+*.sqlite
+*.db
+*.bak
+.DS_Store
+Thumbs.db
+
+# Raw reports or exports that may contain confidential data
+raw-data/
+private/
+secrets/
